@@ -8,11 +8,65 @@
     <meta content="college counselling, study abroad, university admissions, college essays, scholarships, USA UK Canada admissions" name="keywords">
     <meta content="ApplyToCollege — personalised college counselling and study-abroad mentorship. Profile building, university shortlisting, essays and scholarship guidance for USA, UK and Canada admissions." name="description">
 
-    <!-- Favicon -->
-    <link href="img/favicon.ico" rel="icon">
+    <!-- Canonical -->
+    <link rel="canonical" href="https://applytocollege.pages.dev/contact.html">
+
+    <!-- Favicons & App Icons -->
+    <link rel="icon" href="img/favicon.ico" sizes="any">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#FDAC53">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="ApplyToCollege">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ApplyToCollege">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://applytocollege.pages.dev/contact.html">
+    <meta property="og:title" content="Contact | ApplyToCollege — Book a Counselling Session">
+    <meta property="og:description" content="ApplyToCollege — personalised college counselling and study-abroad mentorship. Profile building, university shortlisting, essays and scholarship guidance for USA, UK and Canada admissions.">
+    <meta property="og:image" content="https://applytocollege.pages.dev/img/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ApplyToCollege — College Counselling & Study-Abroad Mentorship">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Contact | ApplyToCollege — Book a Counselling Session">
+    <meta name="twitter:description" content="ApplyToCollege — personalised college counselling and study-abroad mentorship. Profile building, university shortlisting, essays and scholarship guidance for USA, UK and Canada admissions.">
+    <meta name="twitter:image" content="https://applytocollege.pages.dev/img/og-image.jpg">
+    <meta name="twitter:image:alt" content="ApplyToCollege — College Counselling & Study-Abroad Mentorship">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://applytocollege.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Contact",
+          "item": "https://applytocollege.pages.dev/contact.html"
+        }
+      ]
+    }
+    </script>
 
     <!-- Google Web Fonts -->
-    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"> 
 
     <!-- Font Awesome -->
@@ -23,17 +77,26 @@
 
     <!-- Customized Bootstrap Stylesheet -->
     <link href="css/style.css" rel="stylesheet">
+
+    <!-- UI Enhancement Layer -->
+    <link href="css/enhance.css" rel="stylesheet">
+    <!-- Robustness layer: mobile/tablet/touch hardening -->
+    <link href="css/robustness.css" rel="stylesheet">
+    <!-- Accessibility & performance layer -->
+    <link href="css/a11y.css" rel="stylesheet">
 </head>
 
 <body>
+    <!-- Skip to content for keyboard & screen-reader users -->
+    <a href="#main" class="skip-link">Skip to main content</a>
     <!-- Navbar Start -->
     <div class="container-fluid nav-bar p-0">
         <div class="container-lg p-0">
-            <nav class="navbar navbar-expand-lg bg-secondary navbar-dark">
+            <nav class="navbar navbar-expand-lg bg-secondary navbar-dark" aria-label="Primary">
                 <a href="index.html" class="navbar-brand">
                     <h1 class="m-0 text-white display-4"><span class="text-primary">D</span>ot<span class="text-primary">C</span>om</h1>
                 </a>
-                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
@@ -42,9 +105,11 @@
                         <a href="about.html" class="nav-item nav-link">About</a>
                         <a href="service.html" class="nav-item nav-link">Services</a>
                         <a href="pricing.html" class="nav-item nav-link">Pricing</a>
+                        <a href="assessment.html" class="nav-item nav-link">Assessment</a>
                         <div class="nav-item dropdown">
                             <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Pages</a>
                             <div class="dropdown-menu border-0 rounded-0 m-0">
+                                <a href="quiz.html" class="dropdown-item">Readiness Quiz</a>
                                 <a href="blog.html" class="dropdown-item">Blog Grid</a>
                                 <a href="single.html" class="dropdown-item">Blog Detail</a>
                             </div>
@@ -56,6 +121,8 @@
         </div>
     </div>
     <!-- Navbar End -->
+
+    <main id="main" tabindex="-1">
 
 
     <!-- Page Header Start -->
@@ -108,23 +175,23 @@
                             <div class="form-row">
                                 <div class="col-md-6">
                                     <div class="control-group">
-                                        <input type="text" class="form-control p-4" id="name" placeholder="Your Name" required="required" data-validation-required-message="Please enter your name" />
+                                        <input type="text" class="form-control p-4" id="name" aria-label="Your name" placeholder="Your Name" required="required" data-validation-required-message="Please enter your name" />
                                         <p class="help-block text-danger"></p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="control-group">
-                                        <input type="email" class="form-control p-4" id="email" placeholder="Your Email" required="required" data-validation-required-message="Please enter your email" />
+                                        <input type="email" class="form-control p-4" id="email" aria-label="Your email" placeholder="Your Email" required="required" data-validation-required-message="Please enter your email" />
                                         <p class="help-block text-danger"></p>
                                     </div>
                                 </div>
                             </div>
                             <div class="control-group">
-                                <input type="text" class="form-control p-4" id="subject" placeholder="Subject" required="required" data-validation-required-message="Please enter a subject" />
+                                <input type="text" class="form-control p-4" id="subject" aria-label="Subject" placeholder="Subject" required="required" data-validation-required-message="Please enter a subject" />
                                 <p class="help-block text-danger"></p>
                             </div>
                             <div class="control-group">
-                                <textarea class="form-control" rows="5" id="message" placeholder="Message" required="required" data-validation-required-message="Please enter your message"></textarea>
+                                <textarea class="form-control" rows="5" id="message" aria-label="Message" placeholder="Message" required="required" data-validation-required-message="Please enter your message"></textarea>
                                 <p class="help-block text-danger"></p>
                             </div>
                             <div>
@@ -138,6 +205,31 @@
     </div>
     <!-- Contact End -->
 
+    <!-- Pre-fill from Readiness Assessment, when referred with a score -->
+    <script>
+        (function () {
+            try {
+                var p = new URLSearchParams(window.location.search);
+                if (p.get("src") !== "assessment") { return; }
+                var score = parseInt(p.get("score"), 10);
+                var subject = document.getElementById("subject");
+                var message = document.getElementById("message");
+                if (subject && !subject.value) {
+                    subject.value = "Free consultation — Readiness Assessment";
+                }
+                if (message && !message.value) {
+                    var line = isNaN(score)
+                        ? "Hi! I just completed the Admissions Readiness Assessment and would love to book a free consultation to talk through my results and next steps."
+                        : "Hi! I just completed the Admissions Readiness Assessment (my readiness score was " + score +
+                          "/100) and would love to book a free consultation to talk through my results and next steps.";
+                    message.value = line;
+                }
+            } catch (e) { /* no-op */ }
+        })();
+    </script>
+
+
+    </main>
 
     <!-- Footer Start -->
     <div class="container-fluid bg-secondary text-white mt-5 pt-5 px-sm-3 px-md-5">
@@ -148,10 +240,10 @@
                 </a>
                 <p>Volup amet magna clita tempor. Tempor sea eos vero ipsum. Lorem lorem sit sed elitr sed kasd et</p>
                 <div class="d-flex justify-content-start mt-4">
-                    <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px;" href="#"><i class="fab fa-twitter"></i></a>
-                    <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px;" href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px;" href="#"><i class="fab fa-linkedin-in"></i></a>
-                    <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px;" href="#"><i class="fab fa-instagram"></i></a>
+                    <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px;" href="#" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                    <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px;" href="#" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                    <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px;" href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                    <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px;" href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
                 </div>
             </div>
             <div class="col-lg-3 col-md-6 mb-5">
@@ -193,23 +285,24 @@
 
 
     <!-- Back to Top -->
-    <a href="#" class="btn btn-lg btn-primary back-to-top"><i class="fa fa-angle-up"></i></a>
+    <a href="#" class="btn btn-lg btn-primary back-to-top" aria-label="Back to top"><i class="fa fa-angle-up" aria-hidden="true"></i></a>
 
 
     <!-- JavaScript Libraries -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
-    <script src="lib/easing/easing.min.js"></script>
-    <script src="lib/waypoints/waypoints.min.js"></script>
-    <script src="lib/counterup/counterup.min.js"></script>
-    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script defer src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script defer src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script defer src="lib/easing/easing.min.js"></script>
+    <script defer src="lib/waypoints/waypoints.min.js"></script>
+    <script defer src="lib/counterup/counterup.min.js"></script>
+    <script defer src="lib/owlcarousel/owl.carousel.min.js"></script>
 
     <!-- Contact Javascript File -->
-    <script src="mail/jqBootstrapValidation.min.js"></script>
-    <script src="mail/contact.js"></script>
+    <script defer src="mail/jqBootstrapValidation.min.js"></script>
+    <script defer src="mail/contact.js"></script>
 
     <!-- Template Javascript -->
-    <script src="js/main.js"></script>
+    <script defer src="js/main.js"></script>
+    <script defer src="js/enhance.js"></script>
 </body>
 
 </html>

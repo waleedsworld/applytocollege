@@ -8,11 +8,72 @@
     <meta content="college counselling, study abroad, university admissions, college essays, scholarships, USA UK Canada admissions" name="keywords">
     <meta content="ApplyToCollege — personalised college counselling and study-abroad mentorship. Profile building, university shortlisting, essays and scholarship guidance for USA, UK and Canada admissions." name="description">
 
-    <!-- Favicon -->
-    <link href="img/favicon.ico" rel="icon">
+    <!-- Canonical -->
+    <link rel="canonical" href="https://applytocollege.pages.dev/">
+
+    <!-- Favicons & App Icons -->
+    <link rel="icon" href="img/favicon.ico" sizes="any">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#FDAC53">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="ApplyToCollege">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ApplyToCollege">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://applytocollege.pages.dev/">
+    <meta property="og:title" content="ApplyToCollege — College Counselling &amp; Study-Abroad Mentorship">
+    <meta property="og:description" content="ApplyToCollege — personalised college counselling and study-abroad mentorship. Profile building, university shortlisting, essays and scholarship guidance for USA, UK and Canada admissions.">
+    <meta property="og:image" content="https://applytocollege.pages.dev/img/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ApplyToCollege — College Counselling & Study-Abroad Mentorship">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ApplyToCollege — College Counselling &amp; Study-Abroad Mentorship">
+    <meta name="twitter:description" content="ApplyToCollege — personalised college counselling and study-abroad mentorship. Profile building, university shortlisting, essays and scholarship guidance for USA, UK and Canada admissions.">
+    <meta name="twitter:image" content="https://applytocollege.pages.dev/img/og-image.jpg">
+    <meta name="twitter:image:alt" content="ApplyToCollege — College Counselling & Study-Abroad Mentorship">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "ApplyToCollege",
+      "url": "https://applytocollege.pages.dev/",
+      "logo": "https://applytocollege.pages.dev/img/android-chrome-512x512.png",
+      "image": "https://applytocollege.pages.dev/img/og-image.jpg",
+      "description": "ApplyToCollege — personalised college counselling and study-abroad mentorship. Profile building, university shortlisting, essays and scholarship guidance for USA, UK and Canada admissions.",
+      "areaServed": [
+        "United States",
+        "United Kingdom",
+        "Canada"
+      ],
+      "knowsAbout": [
+        "College admissions",
+        "Study abroad",
+        "College essays",
+        "Scholarships",
+        "University shortlisting",
+        "Profile building"
+      ],
+      "sameAs": [
+        "https://github.com/waleedsworld/applytocollege"
+      ]
+    }
+    </script>
 
     <!-- Google Web Fonts -->
-    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"> 
 
     <!-- Font Awesome -->
@@ -23,17 +84,28 @@
 
     <!-- Customized Bootstrap Stylesheet -->
     <link href="css/style.css" rel="stylesheet">
+
+    <!-- UI Enhancement Layer -->
+    <link href="css/enhance.css" rel="stylesheet">
+    <!-- Robustness layer: mobile/tablet/touch hardening -->
+    <link href="css/robustness.css" rel="stylesheet">
+    <!-- Accessibility & performance layer -->
+    <link href="css/a11y.css" rel="stylesheet">
+    <!-- A/B hero variant styles -->
+    <link href="css/variant.css" rel="stylesheet">
 </head>
 
 <body>
+    <!-- Skip to content for keyboard & screen-reader users -->
+    <a href="#main" class="skip-link">Skip to main content</a>
     <!-- Navbar Start -->
     <div class="container-fluid nav-bar p-0">
         <div class="container-lg p-0">
-            <nav class="navbar navbar-expand-lg bg-secondary navbar-dark">
+            <nav class="navbar navbar-expand-lg bg-secondary navbar-dark" aria-label="Primary">
                 <a href="index.html" class="navbar-brand">
                     <h1 class="m-0 text-white display-4"><span class="text-primary">Apply</span>to<span class="text-primary">C</span>ollege</h1>
                 </a>
-                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
@@ -42,9 +114,11 @@
                         <a href="about.html" class="nav-item nav-link">About</a>
                         <a href="service.html" class="nav-item nav-link">Services</a>
                         <a href="pricing.html" class="nav-item nav-link">Pricing</a>
+                        <a href="assessment.html" class="nav-item nav-link">Assessment</a>
                         <div class="nav-item dropdown">
                             <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Pages</a>
                             <div class="dropdown-menu border-0 rounded-0 m-0">
+                                <a href="quiz.html" class="dropdown-item">Readiness Quiz</a>
                                 <a href="blog.html" class="dropdown-item">Blog Grid</a>
                                 <a href="single.html" class="dropdown-item">Blog Detail</a>
                             </div>
@@ -57,18 +131,20 @@
     </div>
     <!-- Navbar End -->
 
+    <main id="main" tabindex="-1">
 
-    <!-- Carousel Start -->
-    <div class="container-fluid p-0 mb-5">
-        <div id="header-carousel" class="carousel slide carousel-fade" data-ride="carousel">
+
+    <!-- Carousel Start (Hero Variant A — default) -->
+    <div class="container-fluid p-0 mb-5" id="hero-variant-a" data-variant="a">
+        <div id="header-carousel" class="carousel slide carousel-fade" data-ride="carousel" aria-roledescription="carousel" aria-label="Highlighted services">
             <ol class="carousel-indicators">
-                <li data-target="#header-carousel" data-slide-to="0" class="active"></li>
-                <li data-target="#header-carousel" data-slide-to="1"></li>
-                <li data-target="#header-carousel" data-slide-to="2"></li>
+                <li data-target="#header-carousel" data-slide-to="0" class="active" aria-label="Slide 1: College Counselling"></li>
+                <li data-target="#header-carousel" data-slide-to="1" aria-label="Slide 2: 1-on-1 Mentorship"></li>
+                <li data-target="#header-carousel" data-slide-to="2" aria-label="Slide 3: Study Abroad"></li>
             </ol>
             <div class="carousel-inner">
                 <div class="carousel-item active">
-                    <img class="img-fluid" src="img/carousel-1.jpg" alt="Students celebrating their college acceptances">
+                    <img class="img-fluid" src="img/carousel-1.jpg" alt="Students celebrating their college acceptances" fetchpriority="high" decoding="async">
                     <div class="carousel-caption d-flex align-items-center justify-content-center">
                         <div class="p-5" style="width: 100%; max-width: 900px;">
                             <h5 class="text-white text-uppercase mb-md-3">College Counselling</h5>
@@ -79,7 +155,7 @@
                     </div>
                 </div>
                 <div class="carousel-item">
-                    <img class="img-fluid" src="img/carousel-2.jpg" alt="Mentor guiding a student through university applications">
+                    <img class="img-fluid" src="img/carousel-2.jpg" alt="Mentor guiding a student through university applications" loading="lazy" decoding="async">
                     <div class="carousel-caption d-flex align-items-center justify-content-center">
                         <div class="p-5" style="width: 100%; max-width: 900px;">
                             <h5 class="text-white text-uppercase mb-md-3">1-on-1 Mentorship</h5>
@@ -90,7 +166,7 @@
                     </div>
                 </div>
                 <div class="carousel-item">
-                    <img class="img-fluid" src="img/carousel-3.jpg" alt="Graduate ready for study abroad">
+                    <img class="img-fluid" src="img/carousel-3.jpg" alt="Graduate ready for study abroad" loading="lazy" decoding="async">
                     <div class="carousel-caption d-flex align-items-center justify-content-center">
                         <div class="p-5" style="width: 100%; max-width: 900px;">
                             <h5 class="text-white text-uppercase mb-md-3">Study Abroad</h5>
@@ -114,12 +190,50 @@
     <!-- Carousel End -->
 
 
+    <!-- Hero Variant B (A/B test — shown only with ?variant=b) -->
+    <div class="container-fluid p-0 mb-5 hero-b" id="hero-variant-b" data-variant="b" style="display: none;">
+        <div class="hero-b-inner">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-7 py-5">
+                        <small class="d-inline-block bg-primary text-white text-uppercase font-weight-bold px-2 py-1 mb-3">Trusted by 900+ admits</small>
+                        <h1 class="display-3 text-white font-weight-bold mb-4">Get Into Your Dream University — Guided By Mentors Who've Been There.</h1>
+                        <p class="text-white-50 mb-4" style="font-size: 1.15rem; max-width: 560px;">Personalised 1-on-1 counselling for USA, UK &amp; Canada admissions. Profile building, essays and scholarships — handled together, milestone by milestone.</p>
+                        <div class="d-flex flex-wrap">
+                            <a href="contact.html" class="btn btn-primary py-2 px-4 mr-3 mb-2 font-weight-semi-bold">Book a Free Consult</a>
+                            <a href="pricing.html" class="btn btn-outline-light py-2 px-4 mb-2 font-weight-semi-bold">See Our Plans</a>
+                        </div>
+                        <div class="row mt-4 pt-2 text-white">
+                            <div class="col-4">
+                                <h2 class="display-4 text-primary mb-0 font-weight-bold">900+</h2>
+                                <small class="text-uppercase">Acceptances</small>
+                            </div>
+                            <div class="col-4">
+                                <h2 class="display-4 text-primary mb-0 font-weight-bold">10</h2>
+                                <small class="text-uppercase">Years Experience</small>
+                            </div>
+                            <div class="col-4">
+                                <h2 class="display-4 text-primary mb-0 font-weight-bold">1008</h2>
+                                <small class="text-uppercase">Applications</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 d-none d-lg-block">
+                        <img class="img-fluid rounded shadow" src="img/carousel-1.jpg" alt="Students celebrating their college acceptances">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Hero Variant B End -->
+
+
     <!-- About Start -->
     <div class="container-fluid py-5">
         <div class="container">
             <div class="row align-items-center pb-1">
                 <div class="col-lg-5">
-                    <img class="img-thumbnail p-3" src="img/about.jpg" alt="">
+                    <img class="img-thumbnail p-3" src="img/about.jpg" alt="An ApplyToCollege counsellor guiding a student through their university application" loading="lazy" decoding="async">
                 </div>
                 <div class="col-lg-7 mt-5 mt-lg-0">
                     <small class="bg-primary text-white text-uppercase font-weight-bold px-1">Did you ever Imagine</small>
@@ -305,7 +419,7 @@
                                 Excellent college counseling service! Helped me make informed decisions about my future academic path. I highly recommend their services.
                             </div>
                             <div class="d-flex align-items-center">
-                                <img class="img-fluid rounded-circle" src="img/testimonial-1.jpg" style="width: 80px; height: 80px;" alt="Image">
+                                <img class="img-fluid rounded-circle" src="img/testimonial-1.jpg" style="width: 80px; height: 80px;" alt="" loading="lazy" decoding="async">
                                 <div class="pl-4">
                                     <h6 class="font-weight-bold">Ali Hassan</h6>
                                     <i class="text-muted">Engineering Student</i>
@@ -317,7 +431,7 @@
                                 The counseling team provided personalized guidance that significantly eased my college application process. Great service!
                             </div>
                             <div class="d-flex align-items-center">
-                                <img class="img-fluid rounded-circle" src="img/testimonial-2.jpg" style="width: 80px; height: 80px;" alt="Image">
+                                <img class="img-fluid rounded-circle" src="img/testimonial-2.jpg" style="width: 80px; height: 80px;" alt="" loading="lazy" decoding="async">
                                 <div class="pl-4">
                                     <h6 class="font-weight-bold">Saba Ahmed</h6>
                                     <i class="text-muted">Medical Aspirant</i>
@@ -337,6 +451,8 @@
 
 
 
+    </main>
+
     <!-- Footer Start -->
     <div class="container-fluid bg-secondary text-white mt-5 pt-5 px-sm-3 px-md-5">
         <div class="row pt-5">
@@ -348,10 +464,10 @@
                 <p>Small Wins, Big Futures: Innovating Education, Milestone by Milestone.
                     </p>
                 <div class="d-flex justify-content-start mt-4">
-                    <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px;" href="#"><i class="fab fa-twitter"></i></a>
-                    <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px;" href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px;" href="#"><i class="fab fa-linkedin-in"></i></a>
-                    <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px;" href="#"><i class="fab fa-instagram"></i></a>
+                    <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px;" href="#" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                    <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px;" href="#" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                    <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px;" href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                    <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px;" href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
                 </div>
             </div>
             <div class="col-lg-3 col-md-6 mb-5">
@@ -394,23 +510,27 @@
 
 
     <!-- Back to Top -->
-    <a href="#" class="btn btn-lg btn-primary back-to-top"><i class="fa fa-angle-up"></i></a>
+    <a href="#" class="btn btn-lg btn-primary back-to-top" aria-label="Back to top"><i class="fa fa-angle-up" aria-hidden="true"></i></a>
 
 
     <!-- JavaScript Libraries -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
-    <script src="lib/easing/easing.min.js"></script>
-    <script src="lib/waypoints/waypoints.min.js"></script>
-    <script src="lib/counterup/counterup.min.js"></script>
-    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script defer src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script defer src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script defer src="lib/easing/easing.min.js"></script>
+    <script defer src="lib/waypoints/waypoints.min.js"></script>
+    <script defer src="lib/counterup/counterup.min.js"></script>
+    <script defer src="lib/owlcarousel/owl.carousel.min.js"></script>
 
     <!-- Contact Javascript File -->
-    <script src="mail/jqBootstrapValidation.min.js"></script>
-    <script src="mail/contact.js"></script>
+    <script defer src="mail/jqBootstrapValidation.min.js"></script>
+    <script defer src="mail/contact.js"></script>
 
     <!-- Template Javascript -->
-    <script src="js/main.js"></script>
+    <script defer src="js/main.js"></script>
+    <script defer src="js/enhance.js"></script>
+
+    <!-- A/B hero variant toggle (?variant=b) -->
+    <script defer src="js/variant.js"></script>
 </body>
 
 </html>
