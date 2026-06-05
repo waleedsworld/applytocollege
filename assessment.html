@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Readiness Assessment | ApplyToCollege</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="college admissions quiz, readiness assessment, college counselling, study abroad, university admissions, college essays, scholarships, USA UK Canada admissions" name="keywords">
+    <meta content="Take ApplyToCollege's free Admissions Readiness Assessment — get a personalised readiness score and tailored next steps for USA, UK and Canada university admissions in under two minutes." name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+
+    <!-- Assessment feature styles (scoped, self-contained) -->
+    <style>
+        .atc-shell { max-width: 860px; margin: 0 auto; }
+        #atc-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .08);
+            padding: 2.5rem;
+        }
+        @media (max-width: 575.98px) { #atc-card { padding: 1.5rem; } }
+
+        .atc-progress-wrap { margin-bottom: 1.75rem; }
+        .atc-progress-track { height: 8px; background: #f1f1f1; border-radius: 20px; overflow: hidden; }
+        #atc-progress-bar {
+            height: 100%; width: 0; background: var(--primary, #FDAC53);
+            border-radius: 20px; transition: width .35s ease;
+        }
+        #atc-progress-text { font-size: .82rem; color: #9aa0a6; margin: .5rem 0 0; font-weight: 600; letter-spacing: .03em; }
+
+        /* Intro */
+        .atc-intro-icon {
+            width: 84px; height: 84px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(253, 172, 83, .15); color: var(--primary, #FDAC53);
+            font-size: 2.1rem; margin: 0 auto 1.25rem;
+        }
+        .atc-perks { list-style: none; padding: 0; margin: 1.75rem 0 0; }
+        .atc-perks li { padding: .35rem 0; color: #5f6368; font-weight: 500; }
+        .atc-perks i { color: var(--primary, #FDAC53); margin-right: .6rem; }
+
+        /* Question head */
+        .atc-q-tag {
+            display: inline-block; background: var(--primary, #FDAC53); color: #fff;
+            text-transform: uppercase; font-size: .68rem; font-weight: 700;
+            letter-spacing: .06em; padding: .2rem .6rem; border-radius: 3px;
+        }
+        .atc-q-title { margin: .85rem 0 .35rem; font-weight: 800; }
+        .atc-q-sub { color: #7a7f85; margin-bottom: 1.5rem; }
+
+        /* Options */
+        .atc-options { display: grid; gap: .7rem; }
+        .atc-option {
+            display: flex; align-items: center; text-align: left; width: 100%;
+            background: #fff; border: 2px solid #ececec; border-radius: 8px;
+            padding: .85rem 1rem; cursor: pointer; transition: all .15s ease;
+            font-weight: 600; color: #3c4043;
+        }
+        .atc-option:hover { border-color: var(--primary, #FDAC53); transform: translateY(-1px); }
+        .atc-option:focus { outline: none; box-shadow: 0 0 0 3px rgba(253, 172, 83, .35); }
+        .atc-option-icon {
+            width: 40px; height: 40px; min-width: 40px; border-radius: 50%;
+            background: #f6f6f6; color: var(--primary, #FDAC53);
+            display: flex; align-items: center; justify-content: center;
+            margin-right: .9rem; transition: all .15s ease;
+        }
+        .atc-option-label { flex: 1; }
+        .atc-option-check {
+            width: 24px; height: 24px; min-width: 24px; border-radius: 50%;
+            border: 2px solid #e0e0e0; display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: .7rem; transition: all .15s ease;
+        }
+        .atc-option.atc-selected { border-color: var(--primary, #FDAC53); background: rgba(253, 172, 83, .07); }
+        .atc-option.atc-selected .atc-option-icon { background: var(--primary, #FDAC53); color: #fff; }
+        .atc-option.atc-selected .atc-option-check { background: var(--primary, #FDAC53); border-color: var(--primary, #FDAC53); }
+
+        .atc-nav { display: flex; justify-content: space-between; margin-top: 1.75rem; gap: 1rem; }
+        .atc-hint { color: #d64545; font-size: .85rem; margin: .75rem 0 0; min-height: 1rem; }
+
+        /* Results */
+        .atc-result-hero { display: flex; align-items: center; gap: 1.75rem; flex-wrap: wrap; margin-bottom: 2rem; }
+        .atc-ring { position: relative; width: 150px; height: 150px; min-width: 150px; margin: 0 auto; }
+        .atc-ring-bg { fill: none; stroke: #f1f1f1; stroke-width: 10; }
+        .atc-ring-fg { fill: none; stroke: var(--primary, #FDAC53); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 1.2s cubic-bezier(.22,.61,.36,1); }
+        .atc-ring-num {
+            position: absolute; inset: 0; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; font-weight: 800; font-size: 2.4rem; color: #2c2f33;
+        }
+        .atc-ring-num small { font-size: .8rem; color: #9aa0a6; font-weight: 600; margin-top: -6px; }
+        .atc-result-headline { flex: 1; min-width: 220px; }
+        .atc-tone-excellent { background: #2e9e5b; }
+        .atc-tone-good { background: #3b82c4; }
+        .atc-tone-fair { background: #e08e0b; }
+        .atc-tone-early { background: #8a6cc4; }
+
+        .atc-bars { margin: 1.5rem 0 2rem; }
+        .atc-bar-row { margin-bottom: 1rem; }
+        .atc-bar-label { display: flex; justify-content: space-between; font-weight: 600; font-size: .92rem; margin-bottom: .35rem; color: #3c4043; }
+        .atc-bar-label span { color: var(--primary, #FDAC53); font-weight: 800; }
+        .atc-bar-track { height: 10px; background: #f1f1f1; border-radius: 20px; overflow: hidden; }
+        .atc-bar-fill { height: 100%; width: 0; background: var(--primary, #FDAC53); border-radius: 20px; transition: width .9s cubic-bezier(.22,.61,.36,1); }
+
+        .atc-note { border-radius: 8px; padding: 1rem 1.15rem; margin-bottom: 2rem; font-weight: 500; }
+        .atc-note-warn { background: rgba(224, 142, 11, .1); color: #8a5a08; }
+        .atc-note-good { background: rgba(46, 158, 91, .1); color: #216b40; }
+
+        .atc-section-title { font-weight: 800; margin: 2rem 0 1.1rem; }
+        .atc-countries { display: grid; gap: .9rem; margin-bottom: 1rem; }
+        .atc-country { display: flex; gap: .9rem; background: #faf9f7; border-radius: 8px; padding: 1rem; }
+        .atc-country-flag { font-size: 1.8rem; line-height: 1; }
+        .atc-country p { margin: .25rem 0 0; color: #6b7075; font-size: .92rem; }
+
+        .atc-recs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        @media (max-width: 575.98px) { .atc-recs { grid-template-columns: 1fr; } }
+        .atc-rec { display: flex; gap: 1rem; border: 1px solid #eee; border-radius: 8px; padding: 1.1rem; transition: box-shadow .2s ease, transform .2s ease; }
+        .atc-rec:hover { box-shadow: 0 10px 30px rgba(0,0,0,.07); transform: translateY(-2px); }
+        .atc-rec-icon {
+            width: 46px; height: 46px; min-width: 46px; border-radius: 8px;
+            background: rgba(253, 172, 83, .15); color: var(--primary, #FDAC53);
+            display: flex; align-items: center; justify-content: center; font-size: 1.15rem;
+        }
+        .atc-rec-service { font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; color: var(--primary, #FDAC53); }
+        .atc-rec-body h5 { font-weight: 700; margin: .2rem 0 .4rem; font-size: 1.02rem; }
+        .atc-rec-body p { margin: 0; color: #6b7075; font-size: .9rem; }
+
+        .atc-cta { text-align: center; margin-top: 2.5rem; padding: 2rem 1.5rem; background: #faf9f7; border-radius: 10px; }
+        .atc-cta h3 { font-weight: 800; }
+        .atc-cta p { color: #6b7075; }
+        .atc-cta-btns { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; margin-top: 1.1rem; }
+
+        #atc-restore { display: none; margin-top: 1.25rem; }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar Start -->
+    <div class="container-fluid nav-bar p-0">
+        <div class="container-lg p-0">
+            <nav class="navbar navbar-expand-lg bg-secondary navbar-dark">
+                <a href="index.html" class="navbar-brand">
+                    <h1 class="m-0 text-white display-4"><span class="text-primary">Apply</span>to<span class="text-primary">C</span>ollege</h1>
+                </a>
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                    <div class="navbar-nav ml-auto py-0">
+                        <a href="index.html" class="nav-item nav-link">Home</a>
+                        <a href="about.html" class="nav-item nav-link">About</a>
+                        <a href="service.html" class="nav-item nav-link">Services</a>
+                        <a href="pricing.html" class="nav-item nav-link">Pricing</a>
+                        <a href="assessment.html" class="nav-item nav-link active">Assessment</a>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Pages</a>
+                            <div class="dropdown-menu border-0 rounded-0 m-0">
+                                <a href="blog.html" class="dropdown-item">Blog Grid</a>
+                                <a href="single.html" class="dropdown-item">Blog Detail</a>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="nav-item nav-link">Contact</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <!-- Navbar End -->
+
+
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header d-flex flex-column align-items-center justify-content-center pt-0 pt-lg-5 mb-5">
+        <h1 class="display-4 text-white mb-3 mt-0 mt-lg-5">Readiness Assessment</h1>
+        <div class="d-inline-flex text-white">
+            <p class="m-0"><a class="text-white" href="index.html">Home</a></p>
+            <p class="m-0 px-2">/</p>
+            <p class="m-0">Assessment</p>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+
+    <!-- Assessment Start -->
+    <div class="container-fluid pb-5">
+        <div class="container">
+            <div class="atc-shell">
+                <div id="atc-card">
+
+                    <!-- Progress -->
+                    <div class="atc-progress-wrap">
+                        <div class="atc-progress-track">
+                            <div id="atc-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+                        </div>
+                        <p id="atc-progress-text">Free · takes about 2 minutes</p>
+                    </div>
+
+                    <!-- Intro -->
+                    <div id="atc-intro" class="text-center">
+                        <div class="atc-intro-icon"><i class="fa fa-graduation-cap"></i></div>
+                        <span class="atc-q-tag">Free Tool</span>
+                        <h2 class="mt-3 mb-2 font-weight-bold">How ready are you for college applications?</h2>
+                        <p class="text-muted mb-0" style="max-width: 560px; margin: 0 auto;">
+                            Answer eight quick questions and get a personalised readiness score across academics,
+                            testing, activities, essays and timeline — plus tailored next steps for your USA, UK or
+                            Canada goals. No sign-up required.
+                        </p>
+                        <ul class="atc-perks text-left" style="max-width: 380px; margin-left: auto; margin-right: auto;">
+                            <li><i class="fa fa-check-circle"></i>Your personalised readiness score, 0–100</li>
+                            <li><i class="fa fa-check-circle"></i>A breakdown of your five strongest and weakest areas</li>
+                            <li><i class="fa fa-check-circle"></i>Country-specific admissions tips</li>
+                            <li><i class="fa fa-check-circle"></i>A concrete, prioritised action plan</li>
+                        </ul>
+                        <button type="button" id="atc-start" class="btn btn-primary py-2 px-5 mt-4 font-weight-semi-bold">
+                            Start my assessment <i class="fa fa-arrow-right ml-1"></i>
+                        </button>
+
+                        <div id="atc-restore">
+                            <p class="text-muted mb-2" style="font-size:.9rem;">You have a saved result from a previous visit.</p>
+                            <button type="button" id="atc-restore-btn" class="btn btn-outline-primary btn-sm px-4">
+                                View my previous results
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Wizard (populated by JS) -->
+                    <div id="atc-wizard" style="display:none;"></div>
+
+                    <!-- Results (populated by JS) -->
+                    <div id="atc-results" style="display:none;"></div>
+
+                </div>
+
+                <p class="text-center text-muted mt-4" style="font-size:.82rem;">
+                    This assessment gives friendly, general guidance and isn't a guarantee of admission.
+                    For a plan built around your unique story, <a href="contact.html">talk to a mentor</a>.
+                </p>
+            </div>
+        </div>
+    </div>
+    <!-- Assessment End -->
+
+
+    <!-- Footer Start -->
+    <div class="container-fluid bg-secondary text-white mt-5 pt-5 px-sm-3 px-md-5">
+        <div class="row pt-5">
+            <div class="col-lg-3 col-md-6 mb-5">
+                <a href="index.html" class="navbar-brand">
+                    <h1 class="m-0 text-white display-5"><span class="text-primary">Apply</span>to<span class="text-primary">C</span>ollege</h1>
+                </a>
+                <p>Small Wins, Big Futures: Innovating Education, Milestone by Milestone.</p>
+                <div class="d-flex justify-content-start mt-4">
+                    <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px;" href="#"><i class="fab fa-twitter"></i></a>
+                    <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px;" href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px;" href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px;" href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h5 class="font-weight-bold text-primary mb-4">Quick Links</h5>
+                <div class="d-flex flex-column justify-content-start">
+                    <a class="text-white mb-2" href="index.html"><i class="fa fa-angle-right text-primary mr-2"></i>Home</a>
+                    <a class="text-white mb-2" href="about.html"><i class="fa fa-angle-right text-primary mr-2"></i>About Us</a>
+                    <a class="text-white mb-2" href="service.html"><i class="fa fa-angle-right text-primary mr-2"></i>Services</a>
+                    <a class="text-white mb-2" href="pricing.html"><i class="fa fa-angle-right text-primary mr-2"></i>Pricing</a>
+                    <a class="text-white" href="contact.html"><i class="fa fa-angle-right text-primary mr-2"></i>Contact Us</a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h5 class="font-weight-bold text-primary mb-4">Popular Links</h5>
+                <div class="d-flex flex-column justify-content-start">
+                    <a class="text-white mb-2" href="assessment.html"><i class="fa fa-angle-right text-primary mr-2"></i>Readiness Assessment</a>
+                    <a class="text-white mb-2" href="service.html"><i class="fa fa-angle-right text-primary mr-2"></i>Services</a>
+                    <a class="text-white mb-2" href="blog.html"><i class="fa fa-angle-right text-primary mr-2"></i>Blog</a>
+                    <a class="text-white mb-2" href="pricing.html"><i class="fa fa-angle-right text-primary mr-2"></i>Pricing</a>
+                    <a class="text-white" href="contact.html"><i class="fa fa-angle-right text-primary mr-2"></i>Contact Us</a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h5 class="font-weight-bold text-primary mb-4">Get In Touch</h5>
+                <p>Small Wins, Big Futures: Innovating Education, Milestone by Milestone.</p>
+                <p><i class="fa fa-map-marker-alt text-primary mr-2"></i>123 Street, New York, USA</p>
+                <p><i class="fa fa-phone-alt text-primary mr-2"></i>+012 345 67890</p>
+                <p><i class="fa fa-envelope text-primary mr-2"></i>info@example.com</p>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid py-4 px-sm-3 px-md-5">
+        <p class="m-0 text-center">
+            &copy; <a class="font-weight-semi-bold" href="#">ApplyToCollege</a>. All Rights Reserved. Template by
+            <a class="font-weight-semi-bold" href="https://htmlcodex.com">HTML Codex</a>
+        </p>
+    </div>
+    <!-- Footer End -->
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary back-to-top"><i class="fa fa-angle-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+
+    <!-- Assessment feature -->
+    <script src="js/assessment.js"></script>
+</body>
+
+</html>
