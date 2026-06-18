@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Admissions Readiness Quiz | ApplyToCollege</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="college admissions quiz, readiness check, university application, college counselling, study abroad, scholarships" name="keywords">
+    <meta content="Take the free ApplyToCollege Admissions Readiness Quiz — 8 quick questions rate how prepared you are across academics, testing, essays, activities, timeline and finances, with a personalised plan." name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+
+    <!-- Admissions Readiness Quiz styles -->
+    <style>
+        .quiz-card {
+            background: #fff;
+            border: 1px solid #eaeaea;
+            box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, .06);
+        }
+        .quiz-progress {
+            height: 8px;
+            background: #f1f1f1;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .quiz-progress-bar {
+            height: 100%;
+            width: 0;
+            background: var(--primary);
+            border-radius: 20px;
+            transition: width .35s ease;
+        }
+        .quiz-option {
+            cursor: pointer;
+            border: 2px solid #ececec;
+            border-radius: 8px;
+            padding: 14px 18px;
+            transition: all .18s ease;
+            display: flex;
+            align-items: center;
+            background: #fff;
+        }
+        .quiz-option:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background: rgba(253, 172, 83, .08);
+        }
+        .quiz-option .dot {
+            width: 22px;
+            height: 22px;
+            min-width: 22px;
+            border-radius: 50%;
+            border: 2px solid #cfcfcf;
+            margin-right: 14px;
+            position: relative;
+            transition: all .18s ease;
+        }
+        .quiz-option.selected .dot {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+        .quiz-option.selected .dot::after {
+            content: "";
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border-radius: 50%;
+        }
+        .quiz-ring {
+            transform: rotate(-90deg);
+        }
+        .quiz-ring-value {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1;
+        }
+        .cat-track {
+            height: 10px;
+            background: #f1f1f1;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .cat-fill {
+            height: 100%;
+            width: 0;
+            background: var(--primary);
+            border-radius: 20px;
+            transition: width .6s ease;
+        }
+        .tier-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+        .rec-item {
+            border-left: 3px solid var(--primary);
+            background: #faf9f7;
+            padding: 12px 16px;
+            border-radius: 0 6px 6px 0;
+        }
+        .fade-swap {
+            animation: quizFade .35s ease;
+        }
+        @keyframes quizFade {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar Start -->
+    <div class="container-fluid nav-bar p-0">
+        <div class="container-lg p-0">
+            <nav class="navbar navbar-expand-lg bg-secondary navbar-dark">
+                <a href="index.html" class="navbar-brand">
+                    <h1 class="m-0 text-white display-4"><span class="text-primary">Apply</span>to<span class="text-primary">C</span>ollege</h1>
+                </a>
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                    <div class="navbar-nav ml-auto py-0">
+                        <a href="index.html" class="nav-item nav-link">Home</a>
+                        <a href="about.html" class="nav-item nav-link">About</a>
+                        <a href="service.html" class="nav-item nav-link">Services</a>
+                        <a href="pricing.html" class="nav-item nav-link">Pricing</a>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Pages</a>
+                            <div class="dropdown-menu border-0 rounded-0 m-0">
+                                <a href="quiz.html" class="dropdown-item active">Readiness Quiz</a>
+                                <a href="blog.html" class="dropdown-item">Blog Grid</a>
+                                <a href="single.html" class="dropdown-item">Blog Detail</a>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="nav-item nav-link">Contact</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <!-- Navbar End -->
+
+
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header d-flex flex-column align-items-center justify-content-center pt-0 pt-lg-5 mb-5">
+        <h1 class="display-4 text-white mb-3 mt-0 mt-lg-5">Readiness Quiz</h1>
+        <div class="d-inline-flex text-white">
+            <p class="m-0"><a class="text-white" href="index.html">Home</a></p>
+            <p class="m-0 px-2">/</p>
+            <p class="m-0">Readiness Quiz</p>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+
+    <!-- Quiz Start -->
+    <div class="container-fluid py-5">
+        <div class="container">
+            <div class="text-center">
+                <small class="bg-primary text-white text-uppercase font-weight-bold text-center px-1">Free 2-Minute Check</small>
+                <h1 class="mt-2 mb-3">How Ready Are You To Apply?</h1>
+                <p class="mb-5 mx-auto" style="max-width: 640px;">Answer eight quick questions about your academics, testing, essays, activities, timeline and finances. We'll score your readiness and build you a personalised action plan — no sign-up, all in your browser.</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="quiz-card p-4 p-md-5 rounded">
+
+                        <!-- Intro -->
+                        <div id="quiz-intro">
+                            <div class="text-center">
+                                <i class="fa fa-3x fa-graduation-cap text-primary mb-4"></i>
+                                <h3 class="font-weight-bold mb-3">Admissions Readiness Quiz</h3>
+                                <p class="mb-4">8 questions · about 2 minutes · instant personalised result</p>
+                                <button id="quiz-start" class="btn btn-primary font-weight-semi-bold px-5" style="height: 50px;">Start the Quiz</button>
+                            </div>
+                        </div>
+
+                        <!-- Questions -->
+                        <div id="quiz-questions" class="d-none">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <small class="text-uppercase font-weight-bold text-primary" id="quiz-cat-label">&nbsp;</small>
+                                <small class="text-muted font-weight-bold" id="quiz-counter">1 / 8</small>
+                            </div>
+                            <div class="quiz-progress mb-4">
+                                <div class="quiz-progress-bar" id="quiz-progress-bar"></div>
+                            </div>
+                            <h4 class="font-weight-bold mb-4" id="quiz-question">&nbsp;</h4>
+                            <div id="quiz-options"></div>
+                            <div class="d-flex justify-content-between mt-4">
+                                <button id="quiz-back" class="btn btn-outline-secondary font-weight-semi-bold px-4" style="height: 46px;" disabled>Back</button>
+                                <button id="quiz-next" class="btn btn-primary font-weight-semi-bold px-4" style="height: 46px;" disabled>Next</button>
+                            </div>
+                        </div>
+
+                        <!-- Result -->
+                        <div id="quiz-result" class="d-none">
+                            <div class="text-center">
+                                <div class="d-inline-block position-relative mb-3">
+                                    <svg width="160" height="160" class="quiz-ring">
+                                        <circle cx="80" cy="80" r="70" fill="none" stroke="#f1f1f1" stroke-width="14"></circle>
+                                        <circle id="quiz-ring-fill" cx="80" cy="80" r="70" fill="none" stroke="var(--primary)" stroke-width="14" stroke-linecap="round" stroke-dasharray="439.8" stroke-dashoffset="439.8" style="transition: stroke-dashoffset 1s ease;"></circle>
+                                    </svg>
+                                    <div class="position-absolute" style="top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                                        <div class="quiz-ring-value text-secondary"><span id="quiz-score">0</span><span style="font-size: 20px;">%</span></div>
+                                        <small class="text-muted text-uppercase font-weight-bold">Ready</small>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <span class="tier-badge" id="quiz-tier-badge">&nbsp;</span>
+                                </div>
+                                <h3 class="font-weight-bold mb-2" id="quiz-tier-title">&nbsp;</h3>
+                                <p class="mb-4 mx-auto" id="quiz-tier-desc" style="max-width: 520px;">&nbsp;</p>
+                            </div>
+
+                            <h5 class="font-weight-bold mb-3">Your readiness by area</h5>
+                            <div id="quiz-breakdown" class="mb-4"></div>
+
+                            <h5 class="font-weight-bold mb-3">Your recommended next steps</h5>
+                            <div id="quiz-recs" class="mb-4"></div>
+
+                            <div class="text-center bg-light rounded p-4 mt-4">
+                                <h5 class="font-weight-bold mb-2">Want a human to walk you through this?</h5>
+                                <p class="mb-3">Book a free intro call and we'll turn your result into a term-by-term plan.</p>
+                                <a href="contact.html" class="btn btn-primary font-weight-semi-bold px-4 mr-2 mb-2" style="height: 48px; line-height: 30px;">Book a Session</a>
+                                <button id="quiz-retake" class="btn btn-outline-secondary font-weight-semi-bold px-4 mb-2" style="height: 48px;">Retake Quiz</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Quiz End -->
+
+
+    <!-- Footer Start -->
+    <div class="container-fluid bg-secondary text-white mt-5 pt-5 px-sm-3 px-md-5">
+        <div class="row pt-5">
+            <div class="col-lg-3 col-md-6 mb-5">
+                <a href="index.html" class="navbar-brand">
+                    <h1 class="m-0 mt-n2 text-white display-4"><span class="text-primary">Apply</span>to<span class="text-primary">C</span>ollege</h1>
+                </a>
+                <p>Small wins, big futures — personalised college counselling and study-abroad mentorship for USA, UK and Canada admissions.</p>
+                <div class="d-flex justify-content-start mt-4">
+                    <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px;" href="#"><i class="fab fa-twitter"></i></a>
+                    <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px;" href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px;" href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a class="btn btn-outline-primary rounded-circle text-center mr-2 px-0" style="width: 38px; height: 38px;" href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h5 class="font-weight-bold text-primary mb-4">Quick Links</h5>
+                <div class="d-flex flex-column justify-content-start">
+                    <a class="text-white mb-2" href="index.html"><i class="fa fa-angle-right text-primary mr-2"></i>Home</a>
+                    <a class="text-white mb-2" href="about.html"><i class="fa fa-angle-right text-primary mr-2"></i>About Us</a>
+                    <a class="text-white mb-2" href="service.html"><i class="fa fa-angle-right text-primary mr-2"></i>Services</a>
+                    <a class="text-white mb-2" href="pricing.html"><i class="fa fa-angle-right text-primary mr-2"></i>Pricing</a>
+                    <a class="text-white" href="contact.html"><i class="fa fa-angle-right text-primary mr-2"></i>Contact Us</a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h5 class="font-weight-bold text-primary mb-4">Popular Links</h5>
+                <div class="d-flex flex-column justify-content-start">
+                    <a class="text-white mb-2" href="quiz.html"><i class="fa fa-angle-right text-primary mr-2"></i>Readiness Quiz</a>
+                    <a class="text-white mb-2" href="blog.html"><i class="fa fa-angle-right text-primary mr-2"></i>Blog</a>
+                    <a class="text-white mb-2" href="service.html"><i class="fa fa-angle-right text-primary mr-2"></i>Services</a>
+                    <a class="text-white mb-2" href="pricing.html"><i class="fa fa-angle-right text-primary mr-2"></i>Pricing</a>
+                    <a class="text-white" href="contact.html"><i class="fa fa-angle-right text-primary mr-2"></i>Contact Us</a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h5 class="font-weight-bold text-primary mb-4">Get In Touch</h5>
+                <p>Dolor clita stet nonumy clita diam vero, et et ipsum diam labore</p>
+                <p><i class="fa fa-map-marker-alt text-primary mr-2"></i>123 Street, New York, USA</p>
+                <p><i class="fa fa-phone-alt text-primary mr-2"></i>+012 345 67890</p>
+                <p><i class="fa fa-envelope text-primary mr-2"></i>info@example.com</p>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid py-4 px-sm-3 px-md-5">
+        <p class="m-0 text-center">
+            &copy; <a class="font-weight-semi-bold" href="index.html">ApplyToCollege</a>. All Rights Reserved. Template by
+            <a class="font-weight-semi-bold" href="https://htmlcodex.com">HTML Codex</a>
+        </p>
+    </div>
+    <!-- Footer End -->
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary back-to-top"><i class="fa fa-angle-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+
+    <!-- Admissions Readiness Quiz logic (self-contained, vanilla JS) -->
+    <script src="js/quiz.js"></script>
+</body>
+
+</html>
