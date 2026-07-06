@@ -1,0 +1,37 @@
+{
+  "name": "ApplyToCollege — College Counselling & Study-Abroad Mentorship",
+  "short_name": "ApplyToCollege",
+  "description": "Personalised college counselling and study-abroad mentorship: profile building, university shortlisting, essays and scholarship guidance for USA, UK and Canada admissions.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#FDAC53",
+  "lang": "en",
+  "categories": ["education"],
+  "icons": [
+    {
+      "src": "img/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    },
+    {
+      "src": "img/android-chrome-192x192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "img/android-chrome-512x512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    },
+    {
+      "src": "img/android-chrome-512x512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}

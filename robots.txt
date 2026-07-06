@@ -1,0 +1,9 @@
+# robots.txt for ApplyToCollege
+# Production base URL — update this and sitemap.xml / page canonicals if you deploy to a different domain.
+User-agent: *
+Allow: /
+
+# Don't index the raw mail handler assets
+Disallow: /mail/
+
+Sitemap: https://applytocollege.pages.dev/sitemap.xml
